@@ -1,0 +1,350 @@
+{
+  "refreshed": "2026-06-26",
+  "votesAsOf": "2026-11-05",
+  "overrides": [
+    "⛽ Energy shock is back: euro-area inflation hit about 3.8% in October with energy near +20%. The June peace-deal relief did not hold.",
+    "🏦 G10 central banks have hiked 14 times in 2026 (350bp) with no cuts (Reuters, Nov 4). Since then: RBA hiked Nov 3, BoE hiked Nov 5. Fed, ECB, BoJ and RBNZ held in October; BoC hiked.",
+    "🗳️ Dissents lean hawkish almost everywhere: Fed 12 dissents YTD (most since 1984), BoJ's Takata wants 1.5%, RBNZ hawks are 3 of 7. The exception is the RBA, where 3 of 9 wanted to hold in November."
+  ],
+  "rows": [
+    {
+      "code": "USD",
+      "coreCPI": "2.9%",
+      "cpiDate": "May '26",
+      "headline": "4.2%",
+      "vsTarget": "+0.9pp",
+      "vtDir": "above",
+      "trend": "Re-accelerating",
+      "tDir": "hot",
+      "unemp": "4.3%",
+      "uDate": "May '26",
+      "labour": "Resilient",
+      "lDir": "ok",
+      "cbRate": "3.75–4.00%",
+      "cbNote": "Held Oct 28 (10-2)",
+      "score": 6,
+      "signal": "Stagflation risk",
+      "sDir": "warn",
+      "context": "Core hit 9-month high but MoM cooled to 0.2%. Headline 4.2% driven by energy +23.5%. Fed frozen; zero cuts priced 2026. Peace deal removes energy upside.",
+      "dummy": "",
+      "pressure": "hike",
+      "pressureNote": "Core re-accelerating 3 months straight, well above 2% goal — mandate logic points to a hike, but resilient labour gives the Fed cover to hold.",
+      "voteSeries": [
+        {
+          "m": "Apr",
+          "h": 3,
+          "x": 1
+        },
+        {
+          "m": "Jul",
+          "h": 3
+        },
+        {
+          "m": "Oct",
+          "h": 2
+        }
+      ],
+      "voteNote": "12 dissents YTD, the most since 1984. Oct 10-2 hold: Cook and Hammack wanted +25bp. April's fourth dissent: direction not verified. Rate rose from 3.50-3.75% (Jul) to 3.75-4.00% (Oct).",
+      "voteTrend": "hawk_down",
+      "tilt": "hawk",
+      "tiltConf": "med",
+      "tiltNote": "Statement says inflation remains elevated, but Warsh stressed data dependence and said conditions are not tight, a step back from the prior hawkish tone."
+    },
+    {
+      "code": "EUR",
+      "coreCPI": "2.6%",
+      "cpiDate": "May '26",
+      "headline": "3.2%",
+      "vsTarget": "+0.6pp",
+      "vtDir": "above",
+      "trend": "Sharply rising",
+      "tDir": "hot",
+      "unemp": "6.3%",
+      "uDate": "Apr '26",
+      "labour": "Flat/fragile",
+      "lDir": "soft",
+      "cbRate": "2.50% (depo)",
+      "cbNote": "Held Oct 29",
+      "score": 5,
+      "signal": "Hiking into slowdown",
+      "sDir": "warn",
+      "context": "ECB first hike since 2023; raised 2026 inflation forecast to 3.0%. GDP contracted –0.2% QoQ in Q1. Services at 3.5%.",
+      "dummy": "",
+      "pressure": "hike",
+      "pressureNote": "Already hiking to defend the target; core still rising means one more hike is plausible even as growth stalls — a genuine mandate conflict.",
+      "voteSeries": [],
+      "voteNote": "ECB publishes no votes. Oct: unanimous hold, but Lagarde said the Council debated a hike.",
+      "voteTrend": "none",
+      "tilt": "hawk",
+      "tiltConf": "med",
+      "tiltNote": "About two-thirds odds of a December hike. Zigman sees a rather big chance and Nagel keeps a hike in play; Lane and Rehn sounded patient in early October. Hawkish lean, but not unified."
+    },
+    {
+      "code": "JPY",
+      "coreCPI": "1.4%",
+      "cpiDate": "May '26",
+      "headline": "1.5%",
+      "vsTarget": "–0.6pp",
+      "vtDir": "below",
+      "trend": "Stuck below target",
+      "tDir": "cool",
+      "unemp": "2.5%",
+      "uDate": "Apr '26",
+      "labour": "Tight",
+      "lDir": "tight",
+      "cbRate": "1.25%",
+      "cbNote": "Held Oct 30 (8-1)",
+      "score": 4,
+      "signal": "Policy contradiction",
+      "sDir": "cool",
+      "context": "4th month below target. Subsidies + yen strength masking BoJ's own 2.5-3% FY26 forecast. IMF supports gradual hike. Peace deal = yen strength risk.",
+      "dummy": "⚠️ May unemp. not yet pub; Apr data used.",
+      "pressure": "cut",
+      "pressureNote": "Core under target with a tight labour market that would normally argue for hikes — but subsidy-driven softness in reported CPI removes the mandate justification to move now.",
+      "voteSeries": [
+        {
+          "m": "Mar",
+          "h": 1
+        },
+        {
+          "m": "Apr",
+          "h": 3
+        },
+        {
+          "m": "Jun",
+          "x": 1
+        },
+        {
+          "m": "Oct",
+          "h": 1
+        }
+      ],
+      "voteNote": "Apr 6-3 hold (Nakagawa, Takata, Tamura wanted 1.0%). Jun 16: hiked to 1.0%, 7-1. Oct 30: 8-1 hold at 1.25%, Takata wanted 1.5%. Jun dissent direction and Jul-Sep votes not verified.",
+      "voteTrend": "won",
+      "tilt": "hawk",
+      "tiltConf": "high",
+      "tiltNote": "The majority has moved toward the hawks and the lone dissenter argues underlying inflation has reached 2%. One report flags possible dovish dissents against future hikes after new appointments (unverified)."
+    },
+    {
+      "code": "GBP",
+      "coreCPI": "2.6%",
+      "cpiDate": "May '26",
+      "headline": "2.8%",
+      "vsTarget": "+0.6pp",
+      "vtDir": "above",
+      "trend": "Volatile/re-rising",
+      "tDir": "warn",
+      "unemp": "4.9%",
+      "uDate": "Feb–Apr '26",
+      "labour": "Weak/stabilising",
+      "lDir": "soft",
+      "cbRate": "4.00%",
+      "cbNote": "Hiked Nov 5",
+      "score": 4,
+      "signal": "Stagflationary",
+      "sDir": "warn",
+      "context": "Services jumped to 3.7% but private wages slowed to 5yr low of 2.9% — key dovish signal. Youth unemployment 16.2% (decade high). Cut possible H2 2026.",
+      "dummy": "",
+      "pressure": "cut",
+      "pressureNote": "Inflation above target argues for holding firm, but decade-high youth unemployment and slowing private wages are building a mandate case for a cut later in H2.",
+      "voteSeries": [
+        {
+          "m": "Mar",
+          "h": 0
+        },
+        {
+          "m": "Apr",
+          "h": 1
+        },
+        {
+          "m": "Jun",
+          "h": 2
+        },
+        {
+          "m": "Jul",
+          "h": 3
+        },
+        {
+          "m": "Sep",
+          "h": 3
+        },
+        {
+          "m": "Nov",
+          "h": 1
+        }
+      ],
+      "voteNote": "Holds: Mar 9-0, Apr 8-1, Jun 7-2, Jul 6-3, Sep 6-3. Nov 5: hiked to 4.00%, all nine backed a hike and Mann wanted 50bp (reported 8-1 on size).",
+      "voteTrend": "won",
+      "tilt": "hawk",
+      "tiltConf": "high",
+      "tiltNote": "First hike since 2023. CPI was 3.5% in September with services turning up, and the most hawkish voice now wants larger moves."
+    },
+    {
+      "code": "CHF",
+      "coreCPI": "0.3%",
+      "cpiDate": "May '26",
+      "headline": "0.6%",
+      "vsTarget": "Inside",
+      "vtDir": "on",
+      "trend": "Very low/stable",
+      "tDir": "ok",
+      "unemp": "3.0%",
+      "uDate": "May '26",
+      "labour": "Creeping up",
+      "lDir": "soft",
+      "cbRate": "0.0%",
+      "cbNote": "Held Sep 24",
+      "score": 5,
+      "signal": "FX floor is the tool",
+      "sDir": "good",
+      "context": "SNB held; signalled increased FX intervention readiness. Peace deal = CHF safe-haven unwind → mild inflation uplift. GDP forecast 1% 2026. No rate changes before 2027.",
+      "dummy": "",
+      "pressure": "none",
+      "pressureNote": "Comfortably inside the 0-2% band with policy already at the zero floor — no mandate pressure either way; FX intervention is the active tool, not the rate.",
+      "voteSeries": [],
+      "voteNote": "SNB decides as a three-member board and publishes no individual votes. Sep inflation forecast: 0.7% (2026), 0.8% (2027), 0.8% (2028).",
+      "voteTrend": "none",
+      "tilt": "neutral",
+      "tiltConf": "med",
+      "tiltNote": "Discussion summary says policy remains expansionary and the weaker franc has eased conditions. No tightening signalled despite market talk of hikes."
+    },
+    {
+      "code": "CAD",
+      "coreCPI": "2.05%",
+      "cpiDate": "May '26",
+      "headline": "3.2%",
+      "vsTarget": "On target",
+      "vtDir": "on",
+      "trend": "Core stable",
+      "tDir": "ok",
+      "unemp": "6.6%",
+      "uDate": "May '26",
+      "labour": "Stabilising",
+      "lDir": "soft",
+      "cbRate": "2.50%",
+      "cbNote": "Hiked Oct 28",
+      "score": 4,
+      "signal": "On hold; relief incoming",
+      "sDir": "neutral",
+      "context": "Core trim/median ~2.05% — precisely on target. Headline 3.2% driven by gasoline +33.2%. Peace deal = fuel relief incoming. US tariff drag remains structural.",
+      "dummy": "",
+      "pressure": "cut",
+      "pressureNote": "Core is exactly on target but unemployment near 7% is well above the level consistent with the BoC's mandate — labour weakness builds a slow-burn case for a future cut.",
+      "voteSeries": [],
+      "voteNote": "BoC decides by consensus and publishes no individual votes.",
+      "voteTrend": "none",
+      "tilt": "hawk",
+      "tiltConf": "med",
+      "tiltNote": "Macklem says further hikes may be needed but will go one meeting at a time. BoC sees inflation near 3.4% by end-2026 and at or above 3% through much of 2027. Growth stronger than expected (Q2 3.3% annualized)."
+    },
+    {
+      "code": "NZD",
+      "coreCPI": "3.1%",
+      "cpiDate": "Q1 '26 proxy",
+      "headline": "3.1%",
+      "vsTarget": "+0.1pp",
+      "vtDir": "above",
+      "trend": "Peak approaching",
+      "tDir": "warn",
+      "unemp": "5.3%",
+      "uDate": "Q1 '26",
+      "labour": "Slack",
+      "lDir": "soft",
+      "cbRate": "2.75%",
+      "cbNote": "Held Oct (4-3)",
+      "score": 5,
+      "signal": "Hike odds collapsing",
+      "sDir": "neutral",
+      "context": "Q2 CPI peak was forecast 4.0-4.4% but peace deal deflating those bets. Q2 CPI due Jul 18 is decisive. No second-round wages spiral; wages 2.0% YoY.",
+      "dummy": "⚠️ Q1 headline used as core proxy. Q2 CPI due ~Jul 18; Q2 labour due Aug 2026.",
+      "pressure": "watch",
+      "pressureNote": "Just above the band with a feared Q2 spike now fading post peace-deal — the mandate case for a hike is weakening fast; Jul 18 CPI print will settle it.",
+      "voteSeries": [
+        {
+          "m": "May",
+          "h": 3
+        },
+        {
+          "m": "Oct",
+          "h": 3
+        }
+      ],
+      "voteNote": "May: 3-3 on a hike, Governor's casting vote held 2.25%. Oct: 4-3 hold at 2.75%; the three hawks are senior RBNZ officials. Jul-Sep votes not verified.",
+      "voteTrend": "flat",
+      "tilt": "hawk",
+      "tiltConf": "med",
+      "tiltNote": "The October pause was signalled in September; the split is about timing, not direction. Westpac expects +25bp in December and ANZ sees three more hikes. Narrow holds like this often flip within one or two meetings."
+    },
+    {
+      "code": "AUD",
+      "coreCPI": "3.6%",
+      "cpiDate": "May '26 (trim.mean)",
+      "headline": "4.0%",
+      "vsTarget": "+0.6pp",
+      "vtDir": "above",
+      "trend": "Underlying rising",
+      "tDir": "hot",
+      "unemp": "4.5%",
+      "uDate": "Apr '26",
+      "labour": "Softening",
+      "lDir": "soft",
+      "cbRate": "4.85%",
+      "cbNote": "Hiked Nov 3 (6-3)",
+      "score": 4,
+      "signal": "Pause extended",
+      "sDir": "warn",
+      "context": "Trimmed mean at 9-month high even as headline falls — driven by non-tradables: housing +6.5%, medical +4.9%. Peace deal helps headline but not domestic services. Q2 CPI Jul 29 is decisive.",
+      "dummy": "⚠️ May labour data pending; Apr 2026 used.",
+      "pressure": "hike",
+      "pressureNote": "Trimmed mean still climbing above the band on domestically-driven services costs — the RBA's own mandate logic points toward another hike despite softening jobs.",
+      "voteSeries": [
+        {
+          "m": "Mar",
+          "d": 4
+        },
+        {
+          "m": "Sep",
+          "d": 0
+        },
+        {
+          "m": "Nov",
+          "d": 3
+        }
+      ],
+      "voteNote": "Hikes: Mar 5-4, Sep 9-0, Nov 6-3 (three wanted to hold at 4.60%). The Nov statement dropped September's line about raising further if needed.",
+      "voteTrend": "dove_up",
+      "tilt": "neutral",
+      "tiltConf": "med",
+      "tiltNote": "RBA forecasts keep inflation above 3% until late 2027, but the wording softened and a third of the board wants to hold. Bias is a pause, not a cut."
+    },
+    {
+      "code": "HUF",
+      "coreCPI": "2.0%",
+      "cpiDate": "May '26",
+      "headline": "1.8%",
+      "vsTarget": "–1.0pp",
+      "vtDir": "below",
+      "trend": "Falling below target",
+      "tDir": "cool",
+      "unemp": "4.5%",
+      "uDate": "Mar '26",
+      "labour": "Solid",
+      "lDir": "tight",
+      "cbRate": "5.50%",
+      "cbNote": "Held Oct 20",
+      "score": 6,
+      "signal": "Easing cycle open",
+      "sDir": "good",
+      "context": "First MNB cut in 16 months. Forecast: 1.8% inflation avg 2026 — well below 3% target. Forint +7% in 2026 + EU funds deal. Further summer cuts signalled. Risk: fiscal deficit 6.2% GDP.",
+      "dummy": "⚠️ Apr/May unemployment pending; Mar 2026 KSH data used.",
+      "pressure": "cut",
+      "pressureNote": "Inflation well below target with a strong forint giving room to ease — mandate logic supports the cuts the MNB has already signalled through summer.",
+      "voteSeries": [],
+      "voteNote": "No vote breakdown found. Oct 20: hold at 5.50% with September CPI at 1.6%, so the real rate is near 4pp.",
+      "voteTrend": "none",
+      "tilt": "dove",
+      "tiltConf": "med",
+      "tiltNote": "Capital Economics expects a prolonged pause with risks skewed to more cuts. The MNB ties room to cut partly to how markets take the 2027 budget, which it could not factor into October."
+    }
+  ]
+}

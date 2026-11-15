@@ -1,0 +1,73 @@
+name: Build, refresh and deploy dashboard
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:          # "Run workflow" button in the Actions tab = on-demand live refresh
+  schedule:
+    - cron: "15 6 * * 1-5"    # weekdays 06:15 UTC (07:15 CET / 08:15 CEST)
+
+permissions:
+  contents: write             # lets the refresh step commit the new data.json
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run parser tests
+        run: npm test
+
+      # Only runs on schedule or manual dispatch, and only if the secret exists.
+      # If the search fails, the site is still rebuilt with the previous data.json.
+      - name: Refresh data with live web search
+        if: ${{ github.event_name != 'push' && env.ANTHROPIC_API_KEY != '' }}
+        continue-on-error: true
+        run: npm run refresh
+
+      - name: Commit refreshed data
+        if: ${{ github.event_name != 'push' }}
+        run: |
+          if [ -n "$(git status --porcelain public/data.json)" ]; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/data.json
+            git commit -m "Refresh dashboard data"
+            git push
+          else
+            echo "data.json unchanged"
+          fi
+
+      - run: npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
