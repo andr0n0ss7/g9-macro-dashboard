@@ -1,4 +1,5 @@
 import { FALLBACK, GOV, GOV_FIELDS } from "./seed.js";
+import { applyOfficial, verifiedBlock } from "./derive.js";
 
 // ── Prompt (shorter, safer schema) ────────────────────────────
 export const SYSTEM = `You are an institutional macroeconomist. Use web search to find the LATEST available macro data for all 9 currencies, then return ONLY a raw JSON object — no markdown fences, no explanation, no text before or after the JSON.
@@ -43,6 +44,7 @@ The JSON must follow this exact schema. Keep all string values SHORT (under 80 c
 Also include a top-level "votesAsOf": "YYYY-MM-DD" next to "refreshed".
 
 Rules:
+- DATA PROVENANCE: the user message contains a VERIFIED_OBSERVATIONS block taken from official statistics (Eurostat, ECB, OECD, Bank of Canada, Bank of England). Treat those numbers as given facts. Do NOT search for, restate with different values, or adjust core CPI, unemployment or policy-rate figures that appear there; the application overwrites those fields with the stored values anyway. Where a value says NOT AVAILABLE, use web search for it and say so in the dummy field. Use web search for what the statistics cannot give: central bank decisions, committee votes, statement language, forward guidance, market expectations. Never present a web-search figure as consensus unless a named source states it.
 - vtDir: "above" | "on" | "below"
 - tDir: "hot" | "warn" | "ok" | "cool"
 - lDir: "tight" | "ok" | "soft" | "weak"
@@ -64,7 +66,9 @@ Rules:
 - context, pressureNote, voteNote and tiltNote must NOT contain double quotes — use single quotes or rephrase
 - Keep context under 200 characters, pressureNote under 180 characters, voteNote and tiltNote under 200 characters`;
 
-export const buildUser = () => `Search for the latest core CPI, unemployment, central bank decisions, committee votes and statement language for USD, EUR, JPY, GBP, CHF, CAD, NZD, AUD, HUF. Today is ${new Date().toISOString().split("T")[0]}. Return ONLY the JSON object described.`;
+export const buildUser = (verified = null) => `Analyse USD, EUR, JPY, GBP, CHF, CAD, NZD, AUD, HUF. Search for central bank decisions, committee votes, statement language and forward guidance, and for any figure marked NOT AVAILABLE below. Today is ${new Date().toISOString().split("T")[0]}.
+VERIFIED_OBSERVATIONS (official statistics, do not change): ${verified ? JSON.stringify(verified) : "none retrieved; use web search for all figures and flag them in the dummy field"}
+Return ONLY the JSON object described.`;
 
 // ── JSON repair utilities ──────────────────────────────────────
 function sanitizeStrings(s) {
@@ -168,7 +172,9 @@ export function validateAndMerge(parsed, base = FALLBACK) {
 // One Anthropic Messages API call with web search; returns merged dashboard data.
 // Used by the scheduled job (Node) and, optionally, by the browser with the viewer's own key.
 export const MODEL = "claude-sonnet-5-5";
-export async function fetchMacro({ apiKey, base, browser = false, fetchImpl = fetch }) {
+export async function fetchMacro({ apiKey, base, browser = false, fetchImpl = fetch, observations = null }) {
+  const baseRows = (base && base.rows) || FALLBACK.rows;
+  const verified = observations && observations.length ? verifiedBlock(baseRows, observations) : null;
   const headers = { "Content-Type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01" };
   if (browser) headers["anthropic-dangerous-direct-browser-access"] = "true";
   const res = await fetchImpl("https://api.anthropic.com/v1/messages", {
@@ -179,7 +185,7 @@ export async function fetchMacro({ apiKey, base, browser = false, fetchImpl = fe
       max_tokens: 8000,
       tools: [{ type: "web_search_20250305", name: "web_search" }],
       system: SYSTEM,
-      messages: [{ role: "user", content: buildUser() }],
+      messages: [{ role: "user", content: buildUser(verified) }],
     }),
   });
   if (!res.ok) {
@@ -189,5 +195,6 @@ export async function fetchMacro({ apiKey, base, browser = false, fetchImpl = fe
   const data = await res.json();
   const text = (data.content || []).filter(b => b.type === "text").map(b => b.text).join("\n");
   if (!text.trim()) throw new Error("Empty response from API");
-  return validateAndMerge(extractJSON(text), base);
+  const merged = validateAndMerge(extractJSON(text), base);
+  return observations && observations.length ? { ...merged, rows: applyOfficial(merged.rows, observations) } : merged;
 }

@@ -1,6 +1,7 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useMemo } from "react";
 import { CURRENCIES, FALLBACK } from "./seed.js";
 import { fetchMacro } from "./shared.js";
+import { applyOfficial, periodLabel } from "./derive.js";
 
 const KEY_STORE = "g9_anthropic_key";
 const readKey = () => { try { return localStorage.getItem(KEY_STORE) || ""; } catch (_) { return ""; } };
@@ -14,6 +15,20 @@ async function loadSnapshot() {
   if (!d || !Array.isArray(d.rows) || !d.rows.length) throw new Error("data.json has no rows");
   return d;
 }
+
+// Stored official observations and per-series health, written by scripts/collect.mjs.
+const EMPTY_OBS = { generatedAt: null, health: [], observations: [] };
+async function loadObservations() {
+  const res = await fetch(`./observations.json?t=${Date.now()}`, { cache: "no-store" });
+  if (!res.ok) throw new Error(`observations.json: HTTP ${res.status}`);
+  const d = await res.json();
+  if (!d || !Array.isArray(d.observations)) throw new Error("observations.json has no observations");
+  return d;
+}
+const SRC_NAME = { eurostat:"Eurostat", ecb:"ECB", oecd:"OECD", boc:"Bank of Canada", boe:"Bank of England" };
+const srcTag = (v, fallback) => v
+  ? <span title={`${SRC_NAME[v.source] || v.source} · series ${v.series} · retrieved ${(v.retrievedAt||"").slice(0,10)}`} style={{ background:"#dcfce7", color:"#166534", borderRadius:4, padding:"1px 4px", fontSize:9, fontWeight:600 }}>{SRC_NAME[v.source] || v.source}{v.flags.includes("stale") ? " · stale" : ""}</span>
+  : <span title={fallback} style={{ background:"#fef9c3", color:"#a16207", borderRadius:4, padding:"1px 4px", fontSize:9, fontWeight:600 }}>⚠️ not official</span>;
 
 // ── Style helpers ─────────────────────────────────────────────
 const C = {
@@ -151,10 +166,13 @@ export default function MacroDashboard() {
   const [keyDraft, setKeyDraft] = useState("");
   const [showKey,  setShowKey]  = useState(false);
   const [source,   setSource]   = useState("built-in snapshot");
+  const [obs,      setObs]      = useState(EMPTY_OBS);
+  const rows = useMemo(() => obs.observations.length ? applyOfficial(data.rows, obs.observations) : data.rows.map(r => ({ ...r, dummy: r.dummy || "No official observations loaded; figure is from AI web search or an older snapshot" })), [data, obs]);
 
   // On first load, pick up the snapshot published with the site.
   useEffect(() => {
     loadSnapshot().then(d => { setData(d); setSource("published snapshot"); }).catch(() => {});
+    loadObservations().then(setObs).catch(() => {});
   }, []);
 
   const refresh = useCallback(async () => {
@@ -164,10 +182,11 @@ export default function MacroDashboard() {
       let fresh;
       if (apiKey) {
         // live search from this browser, using the viewer's own key
-        fresh = await fetchMacro({ apiKey, base: data, browser: true });
+        fresh = await fetchMacro({ apiKey, base: data, browser: true, observations: obs.observations });
         setSource("live search from this browser");
       } else {
         fresh = await loadSnapshot();
+        try { setObs(await loadObservations()); } catch (_) {}
         setSource("published snapshot");
       }
       clearInterval(tick); setProgress(100);
@@ -195,7 +214,7 @@ export default function MacroDashboard() {
           <h2 style={{ fontSize:18, fontWeight:700, margin:0 }}>G9 Macro Dashboard</h2>
           <div style={{ fontSize:12, color:"#555", marginTop:3 }}>Core CPI vs CB target · Labour market · Strength score 1–9</div>
           <div style={{ fontSize:11, color:"#999", marginTop:3 }}>
-            CPI &amp; labour data: <strong style={{ color:"#111" }}>{data.refreshed}</strong>
+            {obs.generatedAt ? <>Official CPI &amp; labour collected: <strong style={{ color:"#111" }}>{obs.generatedAt.slice(0,10)}</strong> · AI analysis: </> : "CPI & labour data: "}<strong style={{ color:"#111" }}>{data.refreshed}</strong>
             {data.votesAsOf && (
               <span> · Rates, votes &amp; language tilt: <strong style={{ color:"#111" }}>{data.votesAsOf}</strong></span>
             )}
@@ -203,10 +222,10 @@ export default function MacroDashboard() {
             {data.votesAsOf && data.votesAsOf > data.refreshed && (
               <span style={{ marginLeft:8, background:"#fee2e2", color:"#b91c1c",
                 borderRadius:6, padding:"1px 6px", fontSize:10, fontWeight:600 }}>
-                CPI, labour, pressure and score columns are older than the votes
+                {obs.observations.length ? "Pressure and score columns are older than the votes" : "CPI, labour, pressure and score columns are older than the votes"}
               </span>
             )}
-            {data.rows.some(r => r.dummy) && (
+            {rows.some(r => r.dummy) && (
               <span style={{ marginLeft:8, background:"#fef9c3", color:"#a16207",
                 borderRadius:6, padding:"1px 6px", fontSize:10, fontWeight:600 }}>⚠️ Some estimated data</span>
             )}
@@ -308,7 +327,7 @@ export default function MacroDashboard() {
             </tr>
           </thead>
           <tbody>
-            {data.rows.map((r, i) => {
+            {rows.map((r, i) => {
               const meta = CURRENCIES.find(x => x.code === r.code) || {};
               return (
                 <tr key={r.code} style={{ borderBottom:"1px solid #eee",
@@ -320,9 +339,9 @@ export default function MacroDashboard() {
                   </TD>
 
                   <TD>
-                    <span style={{ fontWeight:700 }}>{r.coreCPI}</span>
+                    <span style={{ fontWeight:700 }}>{r.coreCPI}</span> {srcTag(r.official && r.official.coreCPI, "No official core CPI retrieved: AI web-search or older snapshot figure")}
                     <div style={{ fontSize:10, color:"#666", marginTop:2 }}>
-                      {r.cpiDate}<br/>
+                      {r.cpiDate}{r.official && r.official.coreCPI && r.official.coreCPI.change3m !== null ? ` · 3M ${r.official.coreCPI.change3m >= 0 ? "+" : "–"}${Math.abs(r.official.coreCPI.change3m).toFixed(1)}pp` : ""}<br/>
                       <span style={{ color:"#999" }}>Headline: {r.headline}</span>
                     </div>
                   </TD>
@@ -334,11 +353,7 @@ export default function MacroDashboard() {
                   <TD>{badge(r.trend, r.tDir)}</TD>
 
                   <TD>
-                    <span style={{ fontWeight:700 }}>{r.unemp}</span>
-                    {r.dummy && (
-                      <span style={{ marginLeft:4, background:"#fef9c3", color:"#a16207",
-                        borderRadius:4, padding:"1px 4px", fontSize:9, fontWeight:600 }}>⚠️</span>
-                    )}
+                    <span style={{ fontWeight:700 }}>{r.unemp}</span> {srcTag(r.official && r.official.unemp, "No official unemployment retrieved: AI web-search or older snapshot figure")}
                     <div style={{ fontSize:10, color:"#666", marginTop:2 }}>{r.uDate}</div>
                   </TD>
 
@@ -390,6 +405,46 @@ export default function MacroDashboard() {
         </table>
       </div>
 
+      {/* Data provenance */}
+      <details style={{ marginTop:14, fontSize:11, color:"#444" }}>
+        <summary style={{ cursor:"pointer", fontWeight:600 }}>
+          Data provenance · {obs.health.filter(h => h.ok).length}/{obs.health.length} official series retrieved
+          {obs.generatedAt ? ` · last collection ${obs.generatedAt.slice(0,16).replace("T"," ")} UTC` : " · no collection has run yet"}
+        </summary>
+        <div style={{ margin:"8px 0", color:"#666", lineHeight:1.5 }}>
+          Figures marked with a green source tag come from the stated official feed. Yellow means the figure is not from an official feed
+          and should be treated as an estimate. Market consensus is not available from any official source and is deliberately left empty.
+        </div>
+        {obs.health.length === 0 ? <div>No health data yet. Run the workflow once to collect official statistics.</div> : (
+          <div style={{ overflowX:"auto" }}>
+            <table style={{ borderCollapse:"collapse", fontSize:11, minWidth:900 }}>
+              <thead><tr style={{ background:"#f3f4f6", textAlign:"left" }}>
+                {["Currency","Indicator","Source","Role","Status","Latest period","Prev","Published","Retrieved","Detail"].map(h => <th key={h} style={{ padding:"4px 8px", fontWeight:600 }}>{h}</th>)}
+              </tr></thead>
+              <tbody>
+                {obs.health.map((h, i) => {
+                  const last = obs.observations.filter(o => o.currency === h.currency && o.indicator === h.indicator && o.source === h.source).sort((a, b) => a.referencePeriod < b.referencePeriod ? -1 : 1).at(-1);
+                  return (
+                    <tr key={i} style={{ borderTop:"1px solid #eee" }}>
+                      <td style={{ padding:"3px 8px" }}>{h.currency}</td>
+                      <td style={{ padding:"3px 8px" }}>{h.indicator}</td>
+                      <td style={{ padding:"3px 8px" }}>{SRC_NAME[h.source] || h.source}</td>
+                      <td style={{ padding:"3px 8px" }}>{h.role}</td>
+                      <td style={{ padding:"3px 8px", color:h.ok ? "#166534" : "#b91c1c", fontWeight:600 }}>{h.ok ? "OK" : (last ? "FAILED, older data kept" : "FAILED")}</td>
+                      <td style={{ padding:"3px 8px" }}>{last ? `${periodLabel(last.referencePeriod)}: ${last.value}` : "–"}</td>
+                      <td style={{ padding:"3px 8px" }}>{last && last.previousValue !== null ? last.previousValue : "–"}</td>
+                      <td style={{ padding:"3px 8px" }}>{last && last.publishedAt ? last.publishedAt.slice(0,10) : "n/a"}</td>
+                      <td style={{ padding:"3px 8px" }}>{last ? last.retrievedAt.slice(0,10) : "–"}</td>
+                      <td style={{ padding:"3px 8px", color:"#888", maxWidth:360 }}>{h.ok ? (h.rejected ? `${h.rejected} implausible value(s) rejected` : "") : h.error}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </details>
+
       {/* Pressure legend */}
       <div style={{ display:"flex", flexWrap:"wrap", gap:10, marginTop:14,
         fontSize:11, color:"#555", alignItems:"center" }}>
@@ -429,7 +484,7 @@ export default function MacroDashboard() {
       </div>
 
       <div style={{ fontSize:10, color:"#bbb", marginTop:10, lineHeight:1.6 }}>
-        Data from scheduled Anthropic API web searches · Sources: BLS, Eurostat, ONS, SNB, BoC, RBA, RBNZ, KSH, BoJ · ⚠️ = estimated or lagged data
+        Core CPI, unemployment and listed policy rates: official feeds (Eurostat, ECB, OECD, Bank of Canada, Bank of England) where the provenance panel shows OK. Decisions, votes, language tilt, pressure and score: AI analysis with web search. ⚠️ = not from an official feed
       </div>
 
       <style>{`@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}`}</style>

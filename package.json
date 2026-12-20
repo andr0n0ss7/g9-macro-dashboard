@@ -7,8 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "collect": "node scripts/collect.mjs",
     "refresh": "node scripts/refresh.mjs",
-    "test": "node scripts/test-parser.mjs"
+    "test": "node scripts/test-parser.mjs && node scripts/test-sources.mjs"
   },
   "dependencies": {
     "react": "18.3.1",
