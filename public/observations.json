@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-24T13:52:18.813Z",
+ "generatedAt": "2026-12-25T13:45:42.972Z",
  "health": [
   {
    "currency": "EUR",
@@ -13,7 +13,7 @@
    "latestPeriod": "2025-12",
    "rejected": 0,
    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?format=JSON&lang=EN&lastTimePeriod=8&geo=EA&coicop=TOT_X_NRG_FOOD_NP&unit=RCH_A",
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "EUR",
@@ -26,7 +26,7 @@
    "latestPeriod": null,
    "rejected": 0,
    "url": null,
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "EUR",
@@ -39,7 +39,7 @@
    "latestPeriod": null,
    "rejected": 0,
    "url": null,
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "EUR",
@@ -52,7 +52,7 @@
    "latestPeriod": null,
    "rejected": 0,
    "url": null,
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "EUR",
@@ -60,12 +60,12 @@
    "source": "ecb",
    "role": "primary",
    "series": "FM.B.U2.EUR.4F.KR.DFR.LEV",
-   "ok": true,
-   "error": null,
-   "latestPeriod": "2026-12-23",
+   "ok": false,
+   "error": "The operation was aborted due to timeout",
+   "latestPeriod": null,
    "rejected": 0,
-   "url": "https://data-api.ecb.europa.eu/service/data/FM/B.U2.EUR.4F.KR.DFR.LEV?startPeriod=2025-12-24&format=csvdata",
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "url": null,
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "HUF",
@@ -78,7 +78,7 @@
    "latestPeriod": "2025-12",
    "rejected": 0,
    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?format=JSON&lang=EN&lastTimePeriod=8&geo=HU&coicop=TOT_X_NRG_FOOD_NP&unit=RCH_A",
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "HUF",
@@ -91,7 +91,7 @@
    "latestPeriod": "2026-10",
    "rejected": 0,
    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?format=JSON&lang=EN&lastTimePeriod=8&geo=HU&s_adj=SA&age=TOTAL&sex=T&unit=PC_ACT",
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "GBP",
@@ -104,7 +104,7 @@
    "latestPeriod": null,
    "rejected": 0,
    "url": null,
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "GBP",
@@ -117,7 +117,7 @@
    "latestPeriod": null,
    "rejected": 0,
    "url": null,
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "GBP",
@@ -130,7 +130,7 @@
    "latestPeriod": "2026-11-05",
    "rejected": 0,
    "url": "https://www.bankofengland.co.uk/boeapps/iadb/fromshowcolumns.asp?csv.x=yes&Datefrom=01%2FDec%2F2025&Dateto=now&SeriesCodes=IUDBEDR&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N",
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "CAD",
@@ -143,7 +143,7 @@
    "latestPeriod": "2026-11",
    "rejected": 0,
    "url": "https://www.bankofcanada.ca/valet/observations/CPI_TRIM/json?recent=8",
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "CAD",
@@ -156,7 +156,7 @@
    "latestPeriod": "2026-11",
    "rejected": 0,
    "url": "https://www.bankofcanada.ca/valet/observations/CPI_MEDIAN/json?recent=8",
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "CAD",
@@ -165,11 +165,11 @@
    "role": "primary",
    "series": "OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,",
    "ok": false,
-   "error": "HTTP 500 | HTTP 429 | HTTP 429 | HTTP 429",
+   "error": "HTTP 500 | HTTP 500 | HTTP 500 | HTTP 429",
    "latestPeriod": null,
    "rejected": 0,
    "url": null,
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "CAD",
@@ -181,8 +181,8 @@
    "error": null,
    "latestPeriod": "2026-12-10",
    "rejected": 0,
-   "url": "https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2025-12-24",
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "url": "https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2025-12-25",
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "AUD",
@@ -195,7 +195,7 @@
    "latestPeriod": null,
    "rejected": 0,
    "url": null,
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "AUD",
@@ -208,7 +208,7 @@
    "latestPeriod": null,
    "rejected": 0,
    "url": null,
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "NZD",
@@ -221,7 +221,7 @@
    "latestPeriod": null,
    "rejected": 0,
    "url": null,
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "NZD",
@@ -234,7 +234,7 @@
    "latestPeriod": null,
    "rejected": 0,
    "url": null,
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "JPY",
@@ -247,7 +247,7 @@
    "latestPeriod": null,
    "rejected": 0,
    "url": null,
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "JPY",
@@ -260,7 +260,7 @@
    "latestPeriod": null,
    "rejected": 0,
    "url": null,
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "CHF",
@@ -269,11 +269,11 @@
    "role": "primary",
    "series": "OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,",
    "ok": false,
-   "error": "HTTP 500 | HTTP 500",
+   "error": "HTTP 429 | HTTP 429",
    "latestPeriod": null,
    "rejected": 0,
    "url": null,
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "CHF",
@@ -282,11 +282,11 @@
    "role": "primary",
    "series": "OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,",
    "ok": false,
-   "error": "HTTP 500 | HTTP 429 | HTTP 429 | HTTP 429",
+   "error": "HTTP 429 | HTTP 429 | HTTP 429 | HTTP 429",
    "latestPeriod": null,
    "rejected": 0,
    "url": null,
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "USD",
@@ -299,7 +299,7 @@
    "latestPeriod": null,
    "rejected": 0,
    "url": null,
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   },
   {
    "currency": "USD",
@@ -312,7 +312,7 @@
    "latestPeriod": null,
    "rejected": 0,
    "url": null,
-   "checkedAt": "2026-12-24T13:52:18.813Z"
+   "checkedAt": "2026-12-25T13:45:42.972Z"
   }
  ],
  "observations": [
@@ -329,7 +329,7 @@
    "sourceSeries": "CPI_TRIM",
    "sourceUrl": "https://www.bankofcanada.ca/valet/observations/CPI_TRIM/json?recent=8",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": null,
    "previousPeriod": null,
@@ -350,7 +350,7 @@
    "sourceSeries": "CPI_TRIM",
    "sourceUrl": "https://www.bankofcanada.ca/valet/observations/CPI_TRIM/json?recent=8",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 2,
    "previousPeriod": "2026-04",
@@ -371,7 +371,7 @@
    "sourceSeries": "CPI_TRIM",
    "sourceUrl": "https://www.bankofcanada.ca/valet/observations/CPI_TRIM/json?recent=8",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 2,
    "previousPeriod": "2026-05",
@@ -392,7 +392,7 @@
    "sourceSeries": "CPI_TRIM",
    "sourceUrl": "https://www.bankofcanada.ca/valet/observations/CPI_TRIM/json?recent=8",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 1.9,
    "previousPeriod": "2026-06",
@@ -413,7 +413,7 @@
    "sourceSeries": "CPI_TRIM",
    "sourceUrl": "https://www.bankofcanada.ca/valet/observations/CPI_TRIM/json?recent=8",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 1.9,
    "previousPeriod": "2026-07",
@@ -434,7 +434,7 @@
    "sourceSeries": "CPI_TRIM",
    "sourceUrl": "https://www.bankofcanada.ca/valet/observations/CPI_TRIM/json?recent=8",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 1.9,
    "previousPeriod": "2026-08",
@@ -455,7 +455,7 @@
    "sourceSeries": "CPI_TRIM",
    "sourceUrl": "https://www.bankofcanada.ca/valet/observations/CPI_TRIM/json?recent=8",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 1.9,
    "previousPeriod": "2026-09",
@@ -476,7 +476,7 @@
    "sourceSeries": "CPI_TRIM",
    "sourceUrl": "https://www.bankofcanada.ca/valet/observations/CPI_TRIM/json?recent=8",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 1.8,
    "previousPeriod": "2026-10",
@@ -497,7 +497,7 @@
    "sourceSeries": "CPI_MEDIAN",
    "sourceUrl": "https://www.bankofcanada.ca/valet/observations/CPI_MEDIAN/json?recent=8",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": null,
    "previousPeriod": null,
@@ -518,7 +518,7 @@
    "sourceSeries": "CPI_MEDIAN",
    "sourceUrl": "https://www.bankofcanada.ca/valet/observations/CPI_MEDIAN/json?recent=8",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 2.1,
    "previousPeriod": "2026-04",
@@ -539,7 +539,7 @@
    "sourceSeries": "CPI_MEDIAN",
    "sourceUrl": "https://www.bankofcanada.ca/valet/observations/CPI_MEDIAN/json?recent=8",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 2.1,
    "previousPeriod": "2026-05",
@@ -560,7 +560,7 @@
    "sourceSeries": "CPI_MEDIAN",
    "sourceUrl": "https://www.bankofcanada.ca/valet/observations/CPI_MEDIAN/json?recent=8",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 1.9,
    "previousPeriod": "2026-06",
@@ -581,7 +581,7 @@
    "sourceSeries": "CPI_MEDIAN",
    "sourceUrl": "https://www.bankofcanada.ca/valet/observations/CPI_MEDIAN/json?recent=8",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 2,
    "previousPeriod": "2026-07",
@@ -602,7 +602,7 @@
    "sourceSeries": "CPI_MEDIAN",
    "sourceUrl": "https://www.bankofcanada.ca/valet/observations/CPI_MEDIAN/json?recent=8",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 2,
    "previousPeriod": "2026-08",
@@ -623,7 +623,7 @@
    "sourceSeries": "CPI_MEDIAN",
    "sourceUrl": "https://www.bankofcanada.ca/valet/observations/CPI_MEDIAN/json?recent=8",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 2,
    "previousPeriod": "2026-09",
@@ -644,7 +644,7 @@
    "sourceSeries": "CPI_MEDIAN",
    "sourceUrl": "https://www.bankofcanada.ca/valet/observations/CPI_MEDIAN/json?recent=8",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 2,
    "previousPeriod": "2026-10",
@@ -716,6 +716,27 @@
    "flags": []
   },
   {
+   "id": "CAD.policy_rate.boc.2025-12-29",
+   "country": "Canada",
+   "currency": "CAD",
+   "indicator": "policy_rate",
+   "value": 2.25,
+   "unit": "%",
+   "referencePeriod": "2025-12-29",
+   "publishedAt": null,
+   "source": "boc",
+   "sourceSeries": "V39079",
+   "sourceUrl": "https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2025-12-25",
+   "role": "primary",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
+   "firstRetrievedAt": "2026-12-25T13:45:42.972Z",
+   "previousValue": null,
+   "previousPeriod": null,
+   "observedThrough": null,
+   "consensus": null,
+   "flags": []
+  },
+  {
    "id": "CAD.policy_rate.boc.2026-10-29",
    "country": "Canada",
    "currency": "CAD",
@@ -726,12 +747,12 @@
    "publishedAt": null,
    "source": "boc",
    "sourceSeries": "V39079",
-   "sourceUrl": "https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2025-12-24",
+   "sourceUrl": "https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2025-12-25",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 2.25,
-   "previousPeriod": "2025-12-24",
+   "previousPeriod": "2025-12-29",
    "observedThrough": null,
    "consensus": null,
    "flags": []
@@ -747,9 +768,9 @@
    "publishedAt": null,
    "source": "boc",
    "sourceSeries": "V39079",
-   "sourceUrl": "https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2025-12-24",
+   "sourceUrl": "https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2025-12-25",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 2.5,
    "previousPeriod": "2026-10-29",
@@ -938,7 +959,7 @@
    "sourceSeries": "prc_hicp_manr",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?format=JSON&lang=EN&lastTimePeriod=8&geo=EA&coicop=TOT_X_NRG_FOOD_NP&unit=RCH_A",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": null,
    "previousPeriod": null,
@@ -959,7 +980,7 @@
    "sourceSeries": "prc_hicp_manr",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?format=JSON&lang=EN&lastTimePeriod=8&geo=EA&coicop=TOT_X_NRG_FOOD_NP&unit=RCH_A",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 2.4,
    "previousPeriod": "2025-05",
@@ -980,7 +1001,7 @@
    "sourceSeries": "prc_hicp_manr",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?format=JSON&lang=EN&lastTimePeriod=8&geo=EA&coicop=TOT_X_NRG_FOOD_NP&unit=RCH_A",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 2.4,
    "previousPeriod": "2025-06",
@@ -1001,7 +1022,7 @@
    "sourceSeries": "prc_hicp_manr",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?format=JSON&lang=EN&lastTimePeriod=8&geo=EA&coicop=TOT_X_NRG_FOOD_NP&unit=RCH_A",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 2.4,
    "previousPeriod": "2025-07",
@@ -1022,7 +1043,7 @@
    "sourceSeries": "prc_hicp_manr",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?format=JSON&lang=EN&lastTimePeriod=8&geo=EA&coicop=TOT_X_NRG_FOOD_NP&unit=RCH_A",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 2.3,
    "previousPeriod": "2025-08",
@@ -1043,7 +1064,7 @@
    "sourceSeries": "prc_hicp_manr",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?format=JSON&lang=EN&lastTimePeriod=8&geo=EA&coicop=TOT_X_NRG_FOOD_NP&unit=RCH_A",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 2.4,
    "previousPeriod": "2025-09",
@@ -1064,7 +1085,7 @@
    "sourceSeries": "prc_hicp_manr",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?format=JSON&lang=EN&lastTimePeriod=8&geo=EA&coicop=TOT_X_NRG_FOOD_NP&unit=RCH_A",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 2.4,
    "previousPeriod": "2025-10",
@@ -1085,7 +1106,7 @@
    "sourceSeries": "prc_hicp_manr",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?format=JSON&lang=EN&lastTimePeriod=8&geo=EA&coicop=TOT_X_NRG_FOOD_NP&unit=RCH_A",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 2.4,
    "previousPeriod": "2025-11",
@@ -1337,7 +1358,7 @@
    "sourceSeries": "IUDBEDR",
    "sourceUrl": "https://www.bankofengland.co.uk/boeapps/iadb/fromshowcolumns.asp?csv.x=yes&Datefrom=01%2FDec%2F2025&Dateto=now&SeriesCodes=IUDBEDR&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": null,
    "previousPeriod": null,
@@ -1358,7 +1379,7 @@
    "sourceSeries": "IUDBEDR",
    "sourceUrl": "https://www.bankofengland.co.uk/boeapps/iadb/fromshowcolumns.asp?csv.x=yes&Datefrom=01%2FDec%2F2025&Dateto=now&SeriesCodes=IUDBEDR&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 4,
    "previousPeriod": "2025-12-01",
@@ -1379,7 +1400,7 @@
    "sourceSeries": "IUDBEDR",
    "sourceUrl": "https://www.bankofengland.co.uk/boeapps/iadb/fromshowcolumns.asp?csv.x=yes&Datefrom=01%2FDec%2F2025&Dateto=now&SeriesCodes=IUDBEDR&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 3.75,
    "previousPeriod": "2025-12-18",
@@ -1400,7 +1421,7 @@
    "sourceSeries": "prc_hicp_manr",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?format=JSON&lang=EN&lastTimePeriod=8&geo=HU&coicop=TOT_X_NRG_FOOD_NP&unit=RCH_A",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": null,
    "previousPeriod": null,
@@ -1421,7 +1442,7 @@
    "sourceSeries": "prc_hicp_manr",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?format=JSON&lang=EN&lastTimePeriod=8&geo=HU&coicop=TOT_X_NRG_FOOD_NP&unit=RCH_A",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 5.4,
    "previousPeriod": "2025-05",
@@ -1442,7 +1463,7 @@
    "sourceSeries": "prc_hicp_manr",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?format=JSON&lang=EN&lastTimePeriod=8&geo=HU&coicop=TOT_X_NRG_FOOD_NP&unit=RCH_A",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 5,
    "previousPeriod": "2025-06",
@@ -1463,7 +1484,7 @@
    "sourceSeries": "prc_hicp_manr",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?format=JSON&lang=EN&lastTimePeriod=8&geo=HU&coicop=TOT_X_NRG_FOOD_NP&unit=RCH_A",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 4.6,
    "previousPeriod": "2025-07",
@@ -1484,7 +1505,7 @@
    "sourceSeries": "prc_hicp_manr",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?format=JSON&lang=EN&lastTimePeriod=8&geo=HU&coicop=TOT_X_NRG_FOOD_NP&unit=RCH_A",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 4.6,
    "previousPeriod": "2025-08",
@@ -1505,7 +1526,7 @@
    "sourceSeries": "prc_hicp_manr",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?format=JSON&lang=EN&lastTimePeriod=8&geo=HU&coicop=TOT_X_NRG_FOOD_NP&unit=RCH_A",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 4.6,
    "previousPeriod": "2025-09",
@@ -1526,7 +1547,7 @@
    "sourceSeries": "prc_hicp_manr",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?format=JSON&lang=EN&lastTimePeriod=8&geo=HU&coicop=TOT_X_NRG_FOOD_NP&unit=RCH_A",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 4.9,
    "previousPeriod": "2025-10",
@@ -1547,7 +1568,7 @@
    "sourceSeries": "prc_hicp_manr",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?format=JSON&lang=EN&lastTimePeriod=8&geo=HU&coicop=TOT_X_NRG_FOOD_NP&unit=RCH_A",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 4.7,
    "previousPeriod": "2025-11",
@@ -1568,7 +1589,7 @@
    "sourceSeries": "une_rt_m",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?format=JSON&lang=EN&lastTimePeriod=8&geo=HU&s_adj=SA&age=TOTAL&sex=T&unit=PC_ACT",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": null,
    "previousPeriod": null,
@@ -1589,7 +1610,7 @@
    "sourceSeries": "une_rt_m",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?format=JSON&lang=EN&lastTimePeriod=8&geo=HU&s_adj=SA&age=TOTAL&sex=T&unit=PC_ACT",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 4.6,
    "previousPeriod": "2026-04",
@@ -1610,7 +1631,7 @@
    "sourceSeries": "une_rt_m",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?format=JSON&lang=EN&lastTimePeriod=8&geo=HU&s_adj=SA&age=TOTAL&sex=T&unit=PC_ACT",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 4.4,
    "previousPeriod": "2026-05",
@@ -1631,7 +1652,7 @@
    "sourceSeries": "une_rt_m",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?format=JSON&lang=EN&lastTimePeriod=8&geo=HU&s_adj=SA&age=TOTAL&sex=T&unit=PC_ACT",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 4.5,
    "previousPeriod": "2026-06",
@@ -1652,7 +1673,7 @@
    "sourceSeries": "une_rt_m",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?format=JSON&lang=EN&lastTimePeriod=8&geo=HU&s_adj=SA&age=TOTAL&sex=T&unit=PC_ACT",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 4.5,
    "previousPeriod": "2026-07",
@@ -1673,7 +1694,7 @@
    "sourceSeries": "une_rt_m",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?format=JSON&lang=EN&lastTimePeriod=8&geo=HU&s_adj=SA&age=TOTAL&sex=T&unit=PC_ACT",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 4.7,
    "previousPeriod": "2026-08",
@@ -1694,7 +1715,7 @@
    "sourceSeries": "une_rt_m",
    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?format=JSON&lang=EN&lastTimePeriod=8&geo=HU&s_adj=SA&age=TOTAL&sex=T&unit=PC_ACT",
    "role": "primary",
-   "retrievedAt": "2026-12-24T13:52:18.813Z",
+   "retrievedAt": "2026-12-25T13:45:42.972Z",
    "firstRetrievedAt": "2026-12-21T15:18:52.389Z",
    "previousValue": 4.6,
    "previousPeriod": "2026-09",
